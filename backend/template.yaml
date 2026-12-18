@@ -1,0 +1,72 @@
+
+AWSTemplateFormatVersion: '2010-09-09'
+Transform: AWS::Serverless-2016-10-31
+
+Description: FrostShield AI Cybersecurity Backend
+
+Parameters:
+
+  BedrockModelId:
+    Type: String
+    Default: amazon.nova-lite-v1:0
+
+Resources:
+
+  FrostShieldApi:
+    Type: AWS::Serverless::HttpApi
+
+    Properties:
+      CorsConfiguration:
+        AllowOrigins:
+          - '*'
+        AllowMethods:
+          - POST
+          - OPTIONS
+        AllowHeaders:
+          - content-type
+
+  AnalyzeFunction:
+    Type: AWS::Serverless::Function
+
+    Properties:
+
+      CodeUri: functions/analyze/
+
+      Handler: app.lambda_handler
+
+      Runtime: python3.12
+
+      Timeout: 30
+
+      MemorySize: 256
+
+      Environment:
+        Variables:
+          MODEL_ID: !Ref BedrockModelId
+
+      Policies:
+        - Statement:
+            - Effect: Allow
+              Action:
+                - bedrock:InvokeModel
+              Resource:
+                - !Sub arn:${AWS::Partition}:bedrock:${AWS::Region}::foundation-model/${BedrockModelId}
+
+      Events:
+
+        Analyze:
+          Type: HttpApi
+
+          Properties:
+            ApiId: !Ref FrostShieldApi
+            Path: /analyze
+            Method: POST
+
+Outputs:
+
+  ApiUrl:
+    Description: FrostShield API Endpoint
+
+    Value: !Sub
+      - https://${ApiId}.execute-api.${AWS::Region}.${AWS::URLSuffix}
+      - ApiId: !Ref FrostShieldApi
