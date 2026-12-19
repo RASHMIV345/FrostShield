@@ -85,7 +85,7 @@ export default function App() {
 
         if (!sample) {
           throw new Error(
-            "Demo mode supports sample messages only. Live analysis requires the backend API."
+            "Sample mode supports sample messages only. Configure the backend API for live analysis."
           );
         }
 
@@ -169,7 +169,7 @@ export default function App() {
 
           <span className="hidden sm:flex items-center gap-2 text-xs text-cyan-300">
             <span className="w-2 h-2 rounded-full bg-cyan-400" />
-            {API_URL ? "Live API configured" : "Demo Mode"}
+            {API_URL ? "Live API configured" : "Sample Mode"}
           </span>
         </div>
       </nav>
@@ -217,7 +217,7 @@ export default function App() {
         {/* Feature cards */}
         <section className="grid grid-cols-1 sm:grid-cols-3 gap-4 mb-8">
           {[
-            [BrainCircuit, "AI Engine", "Amazon Bedrock"],
+            [BrainCircuit, "Detection Engine", "Rule-Based Analysis"],
             [LockKeyhole, "Security", "Phishing Detection"],
             [Gift, "Festive Edition", "Holiday Scam Awareness"]
           ].map(([Icon, title, value]) => (
@@ -316,7 +316,7 @@ export default function App() {
                   Security Assessment
                 </h3>
                 <span className="text-xs text-slate-400">
-                  {API_URL ? "AI assessment" : "Simulated result"}
+                  {API_URL ? "Security assessment" : "Sample result"}
                 </span>
               </div>
 
