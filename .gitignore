@@ -1,0 +1,14 @@
+
+# AWS and SAM build artifacts
+.aws-sam/
+aws-sam-cli.zip
+awscliv2.zip
+sam-installation/
+aws/
+
+# Python generated files
+__pycache__/
+*.py[cod]
+
+# Local test files
+backend/event.json
