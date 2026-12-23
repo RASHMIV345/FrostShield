@@ -76,7 +76,20 @@ def analyze_message(message: str):
     indicators = []
     score = 0
 
+    protective_warning = re.search(
+       r"\b(never|don't|do not|dont|should not|must not)\b"
+       r".{0,50}\b(share|send|provide|tell|give)\b"
+       r".{0,50}\b(otp|verification code|security code)\b",
+       text
+    )
+
     for pattern, description, points in PATTERNS:
+        if (
+            protective_warning
+            and "verification or security code" in description
+        ):
+            continue
+
         if re.search(pattern, text):
             indicators.append(description)
             score += points
