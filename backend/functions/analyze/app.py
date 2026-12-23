@@ -19,6 +19,11 @@ class AnalyzeRequest(BaseModel):
 
 PATTERNS = [
     (
+    r"\b(send|share|provide|tell me|give me)\b.{0,40}\b(otp|verification code|security code)\b",
+    "Requests disclosure of a verification or security code.",
+    3
+    ),
+    (
         r"\b(otp|verification code|one.time password|security code)\b",
         "Mentions a verification or security code.",
         3

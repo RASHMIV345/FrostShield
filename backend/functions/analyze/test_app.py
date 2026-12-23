@@ -52,3 +52,14 @@ def test_empty_warning_indicators():
     assert result["indicators"] == [
         "No matching warning patterns were detected."
     ]
+def test_direct_otp_request_is_high_risk():
+    message = "Please send me your OTP so I can verify your identity."
+
+    result = analyze_message(message)
+
+    assert result["risk_level"] == "high"
+    assert result["category"] == "phishing"
+    assert any(
+        "Requests disclosure" in indicator
+        for indicator in result["indicators"]
+    )
